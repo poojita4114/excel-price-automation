@@ -1,16 +1,35 @@
 # Excel Price Automation
 
-A beginner-friendly Python project that reads an Excel spreadsheet, cleans inconsistent price values, formats the results, and adds a bar chart.
+A Python automation project that takes product-price data from an Excel workbook, cleans and standardizes the values, applies spreadsheet formatting, and generates a product-price chart.
+
+## Project preview
+
+### Input workbook
+
+The input workbook contains 25 sample products. The sample prices are illustrative demo values, not live market prices.
+
+![Input workbook with sample product data](screenshots/input-workbook.webp)
+
+### Automated output
+
+The generated workbook contains cleaned numeric prices, INR formatting, a formatted header, filters, frozen headers, and a product-price chart.
+
+![Automated Excel output with chart](screenshots/cleaned-output.webp)
 
 ## Features
 
-- Reads an Excel workbook.
-- Finds a column named `Price` or `Amount`.
-- Converts values such as `₹ 1,299.50`, `$25`, and `1,499` into numbers.
-- Applies number formatting.
-- Adds a product-price bar chart.
-- Saves the result as `cleaned_prices.xlsx`.
-- Creates sample input data automatically on the first run.
+- Reads product and price data from `sample_data.xlsx`.
+- Cleans common currency symbols, commas, and whitespace from price values.
+- Adds missing demo products without duplicating existing product names.
+- Formats prices in INR.
+- Applies header styling, column widths, filters, and frozen panes.
+- Generates a bar chart from the product-price data.
+- Saves the processed workbook as `cleaned_prices.xlsx`.
+
+## Tech stack
+
+- Python
+- openpyxl
 
 ## Project structure
 
@@ -20,45 +39,59 @@ excel-price-automation/
 ├── requirements.txt
 ├── README.md
 ├── .gitignore
-└── sample_data.xlsx   # generated on first run
+├── sample_data.xlsx
+├── cleaned_prices.xlsx       # generated when the script runs
+└── screenshots/
+    ├── input-workbook.webp
+    └── cleaned-output.webp
 ```
 
-## Setup
+## Run locally
 
-Python 3.10 or newer is recommended.
+### 1. Clone the repository
 
-Create and activate a virtual environment:
+```bash
+git clone https://github.com/poojita4114/excel-price-automation.git
+cd excel-price-automation
+```
+
+### 2. Create and activate a virtual environment
 
 **Windows PowerShell**
+
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
 **macOS / Linux**
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-Install the dependency and run:
+### 3. Install dependencies and run
 
 ```bash
 pip install -r requirements.txt
 python main.py
 ```
 
-On its first run, the script creates `sample_data.xlsx` and then writes `cleaned_prices.xlsx` with cleaned values and a chart.
+The script prepares or updates `sample_data.xlsx`, then generates `cleaned_prices.xlsx`.
 
-## Use your own Excel file
+## Input and output
 
-1. Place your workbook in this project folder.
-2. Name it `sample_data.xlsx`, or change `INPUT_FILE` in `main.py`.
-3. Ensure the first row contains a `Price` or `Amount` column.
-4. Run `python main.py`.
+- **Input:** `sample_data.xlsx` — product names and prices.
+- **Output:** `cleaned_prices.xlsx` — cleaned and formatted data with a chart.
 
-The script processes the first worksheet and uses the first column as chart labels. Keep prices in one currency per sheet: this project removes currency symbols but does not convert between currencies.
+You can replace the sample workbook with your own data. Keep the product names in the first column and prices in the second column. The demo removes currency symbols; it does not perform currency conversion.
 
-## Dependency
+## Notes
 
-- [openpyxl](https://openpyxl.readthedocs.io/) — reading, writing, formatting Excel workbooks and creating charts.
+- The 25 sample prices are illustrative values used to demonstrate spreadsheet automation.
+- The project processes the active worksheet and expects the product and price columns in columns A and B.
+
+## License
+
+Add a license file if you intend to distribute or reuse this project publicly.
