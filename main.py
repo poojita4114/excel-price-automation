@@ -66,9 +66,8 @@ def create_sample_excel():
 
     # Initialise a new or empty worksheet with the expected headers.
     if sheet.max_row == 1 and all(cell.value is None for cell in sheet[1]):
-        sheet.append(["Product", "Price"])
-    elif sheet.max_row == 0:
-        sheet.append(["Product", "Price"])
+        sheet.cell(row=1, column=1, value="Product")
+        sheet.cell(row=1, column=2, value="Price")
 
     headers = {
         str(cell.value).strip().lower(): cell.column
